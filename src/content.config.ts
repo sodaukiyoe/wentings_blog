@@ -1,20 +1,35 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { glob } from 'astro/loaders';
 
-const blog = defineCollection({
-	// Load Markdown and MDX files in the `src/content/blog/` directory.
-	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-	// Type-check frontmatter using a schema
-	schema: ({ image }) =>
-		z.object({
-			title: z.string(),
-			description: z.string(),
-			// Transform string to Date object
-			pubDate: z.coerce.date(),
-			updatedDate: z.coerce.date().optional(),
-			heroImage: z.optional(image()),
-		}),
+const BlogPostSchema = z.object({
+  title: z.string(),
+  sticky: z.number().default(0),
+  cover: z.string().optional(),
+  categories: z.string(),
+  abbrlink: z.string(),
+  description: z.string().optional(),
+  date: z.coerce.date(),
+  updated: z.coerce.date(),
 });
 
-export const collections = { blog };
+const BoardSchema = z.object({
+  title: z.string(),
+});
+
+const cn_blog = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: "./content/blog/zh-CN" }),
+  schema: BlogPostSchema,
+});
+
+const en_blog = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: "./content/blog/en" }),
+  schema: BlogPostSchema,
+});
+
+const board = defineCollection({
+  loader: glob({ pattern: '*.md', base: "./content/board" }),
+  schema: BoardSchema,
+});
+
+export const collections = { cn_blog, en_blog, board };

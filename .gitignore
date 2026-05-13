@@ -22,3 +22,13 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+.vscode/
+
+src/_scripts/
+
+!README.md
+
+*.sh
+
+.omc

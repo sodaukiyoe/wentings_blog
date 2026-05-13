@@ -1,45 +1,46 @@
-# Astro Starter Kit: Blog
 
-```sh
-npm create astro@latest -- --template blog
+# Astrofly
+
+[![Built with Astro](https://astro.badg.es/v1/built-with-astro.svg)](https://astro.build)
+
+English | [简体中文](./README_zh-CN.md)
+
+Inspire by the [hexo-theme-butterfly](https://github.com/jerryc127/hexo-theme-butterfly) and [HsuBlog](https://github.com/KraHsu/HsuBlog)
+
+![image-20241226125647006](README.assets/image-20241226125647006.png)
+
+## Features
+
+- **Astro v6** — Built on the latest Astro for fast, static-first performance
+- **Bilingual Support** — Chinese (zh-CN) and English content with language-specific routing
+- **Full-Text Search** — Lightning-fast static search powered by [Pagefind](https://pagefind.app/), with multilingual support and mobile optimization
+- **PWA Support** — Installable as a Progressive Web App with offline access, auto cache versioning on build
+- **Waline Comments** — Integrated [Waline](https://waline.js.org/) comment system with pageview counting and dark mode support
+- **Expressive Code** — Syntax highlighting powered by Shiki, with custom MLIR/LLVM grammar support
+- **Tailwind CSS** — Utility-first styling with dark/light theme toggle
+- **Sitemap** — Auto-generated sitemap for SEO
+- **Responsive Design** — Mobile-friendly layout with adaptive navigation
+
+## 💻 Installation
+
+- Git
+
+ ```
+  git clone https://github.com/mocusez/astro-astrofly.git blog
+  cd blog
+  pnpm install
+  pnpm approve-builds
+  mv example_content content  # Use example content as your content directory
+ ```
+
+### Use as template
+
+```
+pnpm create astro@latest -- --template mocusez/astro-astrofly
+mv example_content content  # Use example content as your content directory
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
 
 ## 🧞 Commands
 
@@ -53,11 +54,14 @@ All commands are run from the root of the project, from a terminal:
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
+| `npm run newpage`         | Generate new post base on template               |
+| `npm run sync`            | Publish the site by system script                |
 
-## 👀 Want to learn more?
+## 🌍 Translation
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+We welcome translation contributions via Weblate!
 
-## Credit
+[![Translation status](https://hosted.weblate.org/widget/astro-astrofly/astro-astrofly/svg-badge.svg)](https://hosted.weblate.org/projects/astro-astrofly/astro-astrofly/)
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Visit [Weblate](https://hosted.weblate.org/projects/astro-astrofly/astro-astrofly/) to help translate Astrofly into your language.
+

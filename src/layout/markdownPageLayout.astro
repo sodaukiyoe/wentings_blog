@@ -1,0 +1,22 @@
+---
+import type { Language } from '@src/types';
+import Layout from './layout.astro';
+
+interface Props { frontmatter: Record<string, any>; lang: Language; }
+const { frontmatter,lang } = Astro.props;
+const page = {
+  title: frontmatter.title,
+  type: "page",
+  comments: false
+}
+import Comments from './third-party/comments.astro';
+
+---
+<Layout lang="zh-CN" page={page}>
+    <div id="page" class={''}>
+        <div id="article-container">
+            <slot />
+        </div>
+        <Comments lang={lang}/>
+    </div>
+</Layout>
