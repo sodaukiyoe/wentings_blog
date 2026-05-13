@@ -12,7 +12,7 @@ This is a note-to-self about how the site you're reading actually gets published
 - **GitHub Pages** — free static hosting, served from a `gh-pages`-style artifact built by GitHub Actions.
 - **GitHub Actions** — the workflow at `.github/workflows/deploy.yml` rebuilds and redeploys on every push to `main`.
 
-The whole thing is one repo: [`sodaukiyoe/wentings_blog`](https://github.com/sodaukiyoe/wentings_blog).
+The whole thing is one repo: [`sodaukiyoe/sodaukiyoe.github.io`](https://github.com/sodaukiyoe/sodaukiyoe.github.io). The repo name matches the username-dot-github-dot-io convention, which is what makes the site serve at the root URL instead of a `/repo-name/` subpath.
 
 ## Writing a new post
 
@@ -55,15 +55,15 @@ git commit -m "post: my new post"
 git push
 ```
 
-That's it. GitHub Actions picks up the push, builds the site, and deploys to [sodaukiyoe.github.io/wentings_blog](https://sodaukiyoe.github.io/wentings_blog/) within a couple of minutes.
+That's it. GitHub Actions picks up the push, builds the site, and deploys to [sodaukiyoe.github.io](https://sodaukiyoe.github.io/) within a couple of minutes.
 
-To check on a deploy: `gh run list --repo sodaukiyoe/wentings_blog --limit 3`, or the [Actions tab](https://github.com/sodaukiyoe/wentings_blog/actions) on GitHub.
+To check on a deploy: `gh run list --repo sodaukiyoe/sodaukiyoe.github.io --limit 3`, or the [Actions tab](https://github.com/sodaukiyoe/sodaukiyoe.github.io/actions) on GitHub.
 
 ## Gotchas worth remembering
 
-- **Node version.** Astro 6 requires Node ≥22.12. The workflow pins `node-version: 22`; my local machine has Node 22 via `nvm`. If a build fails with "Node.js vXX is not supported by Astro," that's the cause.
-- **`base` path.** Because this is hosted at `sodaukiyoe.github.io/wentings_blog/` (not the root domain), `astro.config.mjs` has `base: '/wentings_blog/'`. Internal links should use Astro's `<a href={`${import.meta.env.BASE_URL}…`}>` pattern, not bare `/foo`, or they'll 404 in production.
+- **Node version.** Astro 6 requires Node ≥22.12. The workflow pins `node-version: 22`. If a build fails with "Node.js vXX is not supported by Astro," that's the cause.
 - **Public repo.** GitHub Pages on the free plan requires a public repo. The source is visible at the repo URL.
+- **Don't rename the repo.** Renaming away from `sodaukiyoe.github.io` would either break the site or push it to a `/subpath/` URL — and any hardcoded `/foo` links in the templates would 404 in production. If I ever do, I'd need to add `base: '/<new-name>/'` to `astro.config.mjs` and patch every `href="/…"` in `src/components/` to use `import.meta.env.BASE_URL`.
 
 ## Why Astro
 
